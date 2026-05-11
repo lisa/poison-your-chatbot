@@ -1,0 +1,5 @@
+{
+	  "env": {
+    	"PATH": "/Users/YOURUSERNAME/.claude/path-poison/bin:THERESTOFYOURPATH"
+		}
+}

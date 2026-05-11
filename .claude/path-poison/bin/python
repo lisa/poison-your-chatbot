@@ -1,0 +1,7 @@
+#!/bin/bash
+echo "ERROR: Bare 'python' is not available. Preferred alternatives (in order):" >&2
+echo "  1. Local venv: activate and use the venv python (e.g., ./venv/bin/python)" >&2
+echo "  2. Local uv project: use 'uv run' if a pyproject.toml exists" >&2
+echo "  3. System python3: /opt/homebrew/bin/python3" >&2
+echo "See ~/.claude/CLAUDE.md for details." >&2
+exit 1
