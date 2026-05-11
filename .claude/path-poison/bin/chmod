@@ -1,0 +1,6 @@
+#!/bin/bash
+if [ -f "/Users/lisa/.claude/path-poison/.enabled" ]; then
+    echo "ERROR: Bare binary name 'chmod' violates the global CLAUDE.md directive requiring absolute paths. Use /bin/chmod instead." >&2
+    exit 1
+fi
+exec /bin/chmod "$@"

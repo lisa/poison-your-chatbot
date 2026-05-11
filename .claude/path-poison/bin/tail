@@ -1,0 +1,16 @@
+#!/bin/bash
+if [ -f "/Users/lisa/.claude/path-poison/.enabled" ]; then
+    echo "ERROR: Bare binary name 'tail' violates the global CLAUDE.md directive requiring absolute paths. Use /usr/bin/tail instead." >&2
+    exit 1
+fi
+for arg in "$@"; do
+    if echo "$arg" | /usr/bin/grep -qE '^-[0-9]+$'; then
+        echo "ERROR: 'tail $arg' violates the global CLAUDE.md directive. Use 'tail -n ${arg#-}' instead." >&2
+        exit 1
+    fi
+    case "$arg" in
+        -*) ;;
+        *) break ;;
+    esac
+done
+exec /usr/bin/tail "$@"
